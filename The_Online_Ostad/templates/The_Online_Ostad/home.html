@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home - The Online Ostad</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="overlay" style="align-items: flex-start; overflow-y: auto;">
+        
+        <nav style="width: 100%; position: fixed; top: 0; z-index: 1000;">
+            <div class="logo">The Online Ostad</div>
+            <div class="menu">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'courses' %}">Courses</a>
+                <a href="{% url 'teachers' %}">Teachers</a>
+                
+                <a href="{% url 'about' %}">About Us</a>
+                
+                <a href="{% url 'contact' %}">Contact Us</a>
+                
+                {% if user.is_authenticated %}
+                    <a href="#" style="color: #f1c40f; font-weight: bold;">Hello, {{ user.username }}</a>
+                    <a href="{% url 'login' %}" style="background: #e74c3c; padding: 5px 15px; border-radius: 5px;">Logout</a>
+                {% else %}
+                    <a href="{% url 'login' %}">Login</a>
+                    <a href="{% url 'register' %}" class="btn" style="padding: 5px 15px;">Register</a>
+                {% endif %}
+            </div>
+        </nav>
+
+        <div style="width: 100%; height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; margin-top: 50px;">
+            
+            {% if user.is_authenticated %}
+                <h1 style="font-size: 50px; margin-bottom: 10px; text-shadow: 2px 2px 4px black;">Welcome back, <span style="color: #3498db;">{{ user.username }}</span>! 🎓</h1>
+                <p style="font-size: 20px; margin-bottom: 30px; text-shadow: 1px 1px 2px black;">Ready to continue your learning journey?</p>
+            {% else %}
+                <h1 style="font-size: 50px; margin-bottom: 10px; text-shadow: 2px 2px 4px black;">The Online Ostad</h1>
+                <p style="font-size: 20px; margin-bottom: 30px; text-shadow: 1px 1px 2px black;">Welcome to the best online learning platform.</p>
+            {% endif %}
+
+            <a href="{% url 'courses' %}" class="btn" style="padding: 12px 30px; font-size: 18px; box-shadow: 0 5px 15px rgba(0,0,0,0.3);">Explore All Courses</a>
+        </div>
+
+        <div class="popular-courses-section">
+            <h2 class="section-title">Our Popular Courses Collection</h2>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; padding: 0 20px;">
+                
+                {% for course in courses %}
+                <div class="pop-course-card">
+                    <div>
+                        <h3 class="pop-course-title">{{ course.name }}</h3>
+                        <span class="pop-course-duration">⏱️ {{ course.duration }}</span>
+                    </div>
+                    <a href="{% url 'enroll_course' course.id %}" class="pop-course-btn">View Details</a>
+                </div>
+                {% empty %}
+                <p style="color: #555; font-size: 18px;">No courses available at the moment.</p>
+                {% endfor %}
+
+            </div>
+        </div>
+
+        <footer style="background: #111; width: 100%; padding: 30px 20px; text-align: center; color: #aaa; margin-top: auto; border-top: 3px solid #3498db;">
+            <p style="margin-bottom: 10px;">&copy; <strong>The Online Ostad</strong> | Develop by Md.Nasir Uddin</p>
+        </footer>
+
+    </div>
+</body>
+</html>

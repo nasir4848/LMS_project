@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - The Online Ostad</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="overlay" style="display:flex; justify-content:center; align-items:center;">
+        <div class="card" style="background: rgba(255,255,255,0.95); color: black; width: 400px;">
+            <h2 style="color: #3498db;">Create Account</h2>
+            
+            <form method="POST">
+                {% csrf_token %}
+                
+                {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    
+                    {% if field.errors %}
+                        <ul style="color: #e74c3c; font-size: 12px; list-style: none; padding: 0; margin-top: 5px;">
+                            {% for error in field.errors %}
+                                <li>⚠️ {{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                
+                <button type="submit" class="btn" style="width: 100%; margin-top: 20px;">Register Now</button>
+            </form>
+            <p style="margin-top: 15px;">Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+        </div>
+    </div>
+</body>
+</html>

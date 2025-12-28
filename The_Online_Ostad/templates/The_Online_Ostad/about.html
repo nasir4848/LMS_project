@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About Us - The Online Ostad</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="overlay">
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'about' %}">About Us</a>
+        </nav>
+        <div class="hero">
+            <h1>The Online Ostad</h1>
+            <p style="max-width: 600px; margin: 0 auto; line-height: 1.6;">
+                The Online Ostad is a specialized learning platform designed to bridge the gap between theoretical knowledge and practical skills.It provides students with easy access to course materials, structured learning content, and a user-friendly online environment.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

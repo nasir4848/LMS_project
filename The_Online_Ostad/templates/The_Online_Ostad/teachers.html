@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teachers</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="overlay" style="align-items: center; overflow-y: auto;">
+        
+        <nav style="width: 100%; position: fixed; top: 0; z-index: 1000;">
+            <div class="logo">The Online Ostad</div>
+            <div class="menu">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'courses' %}">Courses</a>
+                <a href="{% url 'teachers' %}">Teachers</a>
+                <a href="{% url 'contact' %}">Contact</a>
+                {% if user.is_authenticated %}
+                    <a href="#" style="color: #f1c40f;">{{ user.username }}</a>
+                {% else %}
+                    <a href="{% url 'login' %}">Login</a>
+                {% endif %}
+            </div>
+        </nav>
+
+        <div style="margin-top: 120px; text-align: center;">
+            <h1 style="font-size: 3rem; margin-bottom: 30px;">Meet Our Experts</h1>
+
+            <div class="courses-container">
+                
+                <a href="{% url 'enroll_course' 1 %}" style="text-decoration: none;">
+                    <div class="course-card-blue" style="text-align: center; align-items: center; cursor: pointer;">
+                        <div style="font-size: 60px;">👨‍💻</div>
+                        
+                        <h4 style="color: #003366; font-weight: 900; font-size: 24px; margin: 10px 0;">Foysal Ahmed Zelani</h4>
+                        
+                        <p>Specialist in Software Engineering.</p>
+                        <span style="background: white; color: #3069a2; padding: 5px 15px; border-radius: 20px; font-weight: bold; margin-top: auto;">Click to View Course</span>
+                    </div>
+                </a>
+
+                <a href="{% url 'enroll_course' 2 %}" style="text-decoration: none;">
+                    <div class="course-card-blue" style="text-align: center; align-items: center; cursor: pointer;">
+                        <div style="font-size: 60px;">🗄️</div>
+                        
+                        <h4 style="color: #003366; font-weight: 900; font-size: 24px; margin: 10px 0;">Mofrad Jamil Joy</h4>
+                        
+                        <p>Master of SQL & Database Design.</p>
+                        <span style="background: white; color: #2674c3; padding: 5px 15px; border-radius: 20px; font-weight: bold; margin-top: auto;">Click to View Course</span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,375 @@
+/*
+   1. Global Styles & Resets
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #2c3e50; 
+    color: white;
+    overflow-x: hidden; 
+}
+
+/*
+   2. Layout & Backgrounds
+*/
+.overlay {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../images/education.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 
+   3. Navigation Bar (Navbar)
+ */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: rgba(0, 0, 0, 0.8);
+    width: 100%;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #3498db;
+    cursor: pointer;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: #3498db;
+}
+
+/*
+   4. Hero Section
+*/
+.hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-top: 80px;
+}
+
+.hero h1 {
+    font-size: 60px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 30px;
+    color: #bdc3c7;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+/*
+   5. Buttons & Forms
+*/
+.btn {
+    background: #3498db;
+    color: white;
+    padding: 10px 25px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.btn:hover {
+    background: #2980b9;
+    transform: scale(1.05);
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    width: 400px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.3);
+    text-align: left;
+    margin: 20px auto;
+}
+
+.card h2 {
+    text-align: center;
+    color: #3498db;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+.form-group input, 
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #3498db;
+    outline: none;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+}
+
+/* Enroll Button */
+.enroll-btn {
+    background: #3498db;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+    display: inline-block;
+    border: none;
+}
+
+.enroll-btn:hover {
+    transform: scale(1.1);
+    background: #2980b9;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/*
+   6. Popular Courses Section (UPDATED)
+*/
+.popular-courses-section {
+    padding: 60px 0;
+    
+    background: #d4e6f1; 
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.section-title {
+    text-align: center;
+    color: #154360;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    font-weight: 800;
+    position: relative;
+    text-transform: uppercase;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: #3498db;
+    margin: 15px auto 0;
+    border-radius: 2px;
+}
+
+.popular-courses-section > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    padding: 0 20px;
+    max-width: 1200px;
+    width: 100%;
+}
+
+/* Card Design*/
+.pop-course-card {
+    background: #ffffff;
+    
+    border-radius: 12px;
+    padding: 20px;
+    width: 250px;
+    height: 230px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    border: none;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Shine Effect */
+.pop-course-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(52, 152, 219, 0.1), transparent);
+    transition: all 0.6s;
+}
+
+.pop-course-card:hover::before {
+    left: 100%;
+}
+
+.pop-course-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.pop-course-title {
+    color: #2c3e50;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.pop-course-duration {
+    background: #ecf0f1; 
+    color: #2c3e50;
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.pop-course-btn {
+    display: block;
+    width: 100%;
+    padding: 10px 0;
+    text-align: center;
+    background: #3498db;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+    margin-top: auto;
+    position: relative;
+    z-index: 2;
+}
+
+.pop-course-btn:hover {
+    background: #2980b9;
+}
+
+
+
+
+
+
+
+
+/*
+   Courses Page Design (Available Courses)
+*/
+
+.courses-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 50px 20px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+.course-card-blue {
+    background: #e3f2fd;
+    
+    color: #333;
+    width: 300px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: left;
+    transition: transform 0.3s;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+
+.course-card-blue:hover {
+    transform: translateY(-10px);
+    background: #d6eaf8;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+.course-card-blue h3 {
+    color: #1565c0
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+.course-card-blue p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #555;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+
+.enroll-btn-blue {
+    display: block;
+    width: 100%;
+    padding: 10px 0;
+    text-align: center;
+    background: #1976d2;
+    color: white;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: auto;
+}
+
+.enroll-btn-blue:hover {
+    background: #0d47a1;
+}
